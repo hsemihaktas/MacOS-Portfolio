@@ -3,6 +3,7 @@ import "./globals.css";
 import { FirebaseAnalytics } from "@/components/FirebaseAnalytics";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://hsemihaktas.vercel.app"),
   title: "Hasan Semih Aktaş | Full-Stack Developer Portfolio",
   description:
     "Full Stack Developer · React.js · Node.js · React Native - Modern portfolio with macOS design",
@@ -49,9 +50,10 @@ export const metadata: Metadata = {
     siteName: "Hasan Semih Aktaş Portfolio",
     images: [
       {
-        url: "https://yawdxcqkbkhlrxmalfdw.supabase.co/storage/v1/object/public/assets/og-image.png",
+        url: "/og-image.png",
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "Hasan Semih Aktaş - Full Stack Developer Portfolio",
       },
     ],
@@ -63,7 +65,7 @@ export const metadata: Metadata = {
     title: "Hasan Semih Aktaş | Full-Stack Developer Portfolio",
     description:
       "Full Stack Developer · React.js · Node.js · React Native - Modern portfolio with macOS design",
-    images: ["https://yawdxcqkbkhlrxmalfdw.supabase.co/storage/v1/object/public/assets/og-image.png"],
+    images: ["/og-image.png"],
   },
   other: {
     "google-site-verification": "RIHQYNOqayD5Y5TpWlG4qkDvQzg9eKkZxcPx2z-DD6g",
