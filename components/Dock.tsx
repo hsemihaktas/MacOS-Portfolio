@@ -9,7 +9,7 @@ import { useSiteConfig } from "@/lib/context/DataContext";
 import {
   trackGithubOpen,
   trackLinkedinOpen,
-  trackTwitterOpen,
+  trackMediumOpen,
 } from "@/lib/analytics";
 
 interface DockProps {
@@ -23,8 +23,8 @@ interface DockProps {
   getAppTitle: (id: AppID) => string;
 }
 
-const X_PATH =
-  "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z";
+const MEDIUM_PATH =
+  "M13.54 12a6.8 6.8 0 01-6.77 6.82A6.8 6.8 0 010 12a6.8 6.8 0 016.77-6.82A6.8 6.8 0 0113.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z";
 
 // ─── Reusable dark-glass tooltip ─────────────────────────────────────────────
 const DockTooltip = ({ label }: { label: string }) => (
@@ -145,13 +145,13 @@ const SocialLinks = ({
   isMobile = false,
   githubUrl,
   linkedinUrl,
-  twitterUrl,
+  mediumUrl,
 }: {
   size?: number;
   isMobile?: boolean;
   githubUrl?: string | null;
   linkedinUrl?: string | null;
-  twitterUrl?: string | null;
+  mediumUrl?: string | null;
 }) => (
   <>
     {githubUrl && (
@@ -181,21 +181,21 @@ const SocialLinks = ({
         />
       </SocialLinkItem>
     )}
-    {twitterUrl && (
+    {mediumUrl && (
       <SocialLinkItem
-        href={twitterUrl}
-        onClick={trackTwitterOpen}
+        href={mediumUrl}
+        onClick={trackMediumOpen}
         size={size}
         isMobile={isMobile}
-        label="X (Twitter)"
+        label="Medium"
         bgClass="bg-black/70 hover:bg-black/80 border border-white/30"
       >
         <svg
           viewBox="0 0 24 24"
-          style={{ width: size * 0.41, height: size * 0.41 }}
+          style={{ width: size * 0.48, height: size * 0.48 }}
           className="fill-white"
         >
-          <path d={X_PATH} />
+          <path d={MEDIUM_PATH} />
         </svg>
       </SocialLinkItem>
     )}
@@ -243,7 +243,7 @@ const Dock: React.FC<DockProps> = ({
               isMobile
               githubUrl={siteConfig?.github_url}
               linkedinUrl={siteConfig?.linkedin_url}
-              twitterUrl={siteConfig?.twitter_url}
+              mediumUrl={siteConfig?.medium_url}
             />
           </div>
         </div>
@@ -282,7 +282,7 @@ const Dock: React.FC<DockProps> = ({
             isMobile
             githubUrl={siteConfig?.github_url}
             linkedinUrl={siteConfig?.linkedin_url}
-            twitterUrl={siteConfig?.twitter_url}
+            mediumUrl={siteConfig?.medium_url}
           />
         </div>
       </div>
@@ -301,7 +301,7 @@ const Dock: React.FC<DockProps> = ({
             size={52}
             githubUrl={siteConfig?.github_url}
             linkedinUrl={siteConfig?.linkedin_url}
-            twitterUrl={siteConfig?.twitter_url}
+            mediumUrl={siteConfig?.medium_url}
           />
         </div>
       </div>
@@ -365,7 +365,7 @@ const Dock: React.FC<DockProps> = ({
           size={52}
           githubUrl={siteConfig?.github_url}
           linkedinUrl={siteConfig?.linkedin_url}
-          twitterUrl={siteConfig?.twitter_url}
+          mediumUrl={siteConfig?.medium_url}
         />
       </div>
     </div>

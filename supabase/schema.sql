@@ -133,7 +133,7 @@ CREATE TABLE IF NOT EXISTS public.site_config (
   icons                     jsonb               DEFAULT '{}', -- { "about": "...", "safari": "...", ... }
   github_url                text                DEFAULT 'https://github.com/hsemihaktas',
   linkedin_url              text                DEFAULT 'https://linkedin.com/in/hsemihaktas',
-  twitter_url               text                DEFAULT 'https://x.com/hsemihaktas',
+  medium_url                text                DEFAULT 'https://medium.com/@semihaktas',
   updated_at                timestamptz         DEFAULT now(),
 
   CONSTRAINT site_config_pkey PRIMARY KEY (id)

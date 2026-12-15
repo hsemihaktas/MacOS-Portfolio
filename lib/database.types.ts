@@ -121,6 +121,6 @@ export interface SiteConfigRow {
   icons: Record<string, string>;
   github_url: string | null;
   linkedin_url: string | null;
-  twitter_url: string | null;
+  medium_url: string | null;
   updated_at: string;
 }

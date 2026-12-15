@@ -16,7 +16,7 @@ const trackEvent = async (eventName: string) => {
 // Sosyal medya eventleri
 export const trackGithubOpen = () => trackEvent("github_open");
 export const trackLinkedinOpen = () => trackEvent("linkedin_open");
-export const trackTwitterOpen = () => trackEvent("twitter_open");
+export const trackMediumOpen = () => trackEvent("medium_open");
 
 // Uygulama eventleri
 export const trackAboutOpen = () => trackEvent("about_open");
