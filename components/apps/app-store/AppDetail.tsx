@@ -2,7 +2,7 @@ import React from "react";
 import Image from "next/image";
 import { ChevronRight, Download, Star, User } from "lucide-react";
 import { AppStoreApp, AppStoreDataShape } from "@/lib/types";
-import { handleStoreRedirect } from "./utils";
+import { handleStoreRedirect, hasStoreLink } from "./utils";
 
 interface AppDetailProps {
   app: AppStoreApp;
@@ -10,6 +10,7 @@ interface AppDetailProps {
   data: AppStoreDataShape;
   isDarkMode: boolean;
   onScreenshotClick: (url: string) => void;
+  onStoreUnavailable: (app: AppStoreApp) => void;
 }
 
 export default function AppDetail({
@@ -18,8 +19,12 @@ export default function AppDetail({
   data,
   isDarkMode,
   onScreenshotClick,
+  onStoreUnavailable,
 }: AppDetailProps) {
   if (!app) return null;
+
+  const canDownload = hasStoreLink(app);
+  const chartRank = (app.chart ?? "").split(" ")[0].replace("#", "").trim();
 
   return (
     <div className="md:p-8 animate-in slide-in-from-right duration-300 relative pt-4 md:pt-8">
@@ -43,50 +48,52 @@ export default function AppDetail({
           />
           <div className="flex-1">
             <h2 className="text-2xl font-bold">{app.title}</h2>
-            <p className="text-gray-500 mb-4">{app.subtitle}</p>
-            <div className="flex space-x-3">
-              <button
-                onClick={() =>
-                  handleStoreRedirect(
-                    app,
-                    data.labels.back === "Geri" ? "tr" : "en",
-                  )
-                }
-                className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-1.5 rounded-full font-bold text-sm transition-colors uppercase"
-              >
-                {data.labels.get}
-              </button>
-              <button
-                onClick={() =>
-                  handleStoreRedirect(
-                    app,
-                    data.labels.back === "Geri" ? "tr" : "en",
-                  )
-                }
-                aria-label="Download"
-                className="p-2 bg-blue-500/10 text-blue-600 rounded-full cursor-pointer hover:bg-blue-500/20 transition-colors"
-              >
-                <Download size={18} />
-              </button>
-            </div>
+            {app.subtitle && (
+              <p className="text-gray-500 mb-4">{app.subtitle}</p>
+            )}
+            {canDownload && (
+              <div className="flex space-x-3 mt-3">
+                <button
+                  onClick={() =>
+                    handleStoreRedirect(app, () => onStoreUnavailable(app))
+                  }
+                  className="bg-blue-600 hover:bg-blue-500 text-white px-6 py-1.5 rounded-full font-bold text-sm transition-colors uppercase"
+                >
+                  {data.labels.get}
+                </button>
+                <button
+                  onClick={() =>
+                    handleStoreRedirect(app, () => onStoreUnavailable(app))
+                  }
+                  aria-label="Download"
+                  className="p-2 bg-blue-500/10 text-blue-600 rounded-full cursor-pointer hover:bg-blue-500/20 transition-colors"
+                >
+                  <Download size={18} />
+                </button>
+              </div>
+            )}
           </div>
         </div>
 
         {/* Stats Bar */}
         <div className="flex justify-between items-center border-t border-b border-gray-200 dark:border-white/10 py-4 mb-8 overflow-x-auto">
-          <div className="flex flex-col items-center flex-1 min-w-[80px] border-r border-gray-200 dark:border-white/10 px-2">
-            <div className="flex items-center space-x-1 text-gray-500 text-xs font-semibold uppercase mb-1">
-              <span>
-                {app.rating} {data.labels.ratings}
-              </span>
+          {app.rating > 0 && (
+            <div className="flex flex-col items-center flex-1 min-w-[80px] border-r border-gray-200 dark:border-white/10 px-2">
+              <div className="flex items-center space-x-1 text-gray-500 text-xs font-semibold uppercase mb-1">
+                <span>
+                  {app.rating} {data.labels.ratings}
+                </span>
+              </div>
+              <div className="text-xl font-bold text-gray-400">
+                {app.rating}
+              </div>
+              <div className="flex text-gray-400">
+                {[1, 2, 3, 4, 5].map((s) => (
+                  <Star key={s} size={10} className="fill-current" />
+                ))}
+              </div>
             </div>
-            <div className="text-xl font-bold text-gray-400">{app.rating}</div>
-            <div className="flex text-gray-400">
-              {[1, 2, 3, 4, 5].map((s) => (
-                <Star key={s} size={10} className="fill-current" />
-              ))}
-            </div>
-          </div>
+          )}
           <div className="flex flex-col items-center flex-1 min-w-[80px] border-r border-gray-200 dark:border-white/10 px-2">
             <div className="text-gray-500 text-xs font-semibold uppercase mb-1">
               {data.labels.age}
@@ -94,17 +101,19 @@ export default function AppDetail({
             <div className="text-xl font-bold text-gray-400">{app.age}</div>
             <div className="text-xs text-gray-400">{data.labels.yearsOld}</div>
           </div>
-          <div className="flex flex-col items-center flex-1 min-w-[80px] border-r border-gray-200 dark:border-white/10 px-2">
-            <div className="text-gray-500 text-xs font-semibold uppercase mb-1">
-              {data.labels.chart}
+          {chartRank && (
+            <div className="flex flex-col items-center flex-1 min-w-[80px] border-r border-gray-200 dark:border-white/10 px-2">
+              <div className="text-gray-500 text-xs font-semibold uppercase mb-1">
+                {data.labels.chart}
+              </div>
+              <div className="text-xl font-bold text-gray-400">
+                #{chartRank}
+              </div>
+              <div className="text-xs text-gray-400 truncate max-w-[80px]">
+                {app.category}
+              </div>
             </div>
-            <div className="text-xl font-bold text-gray-400">
-              #{(app.chart ?? "").split(" ")[0].replace("#", "")}
-            </div>
-            <div className="text-xs text-gray-400 truncate max-w-[80px]">
-              {app.category}
-            </div>
-          </div>
+          )}
           <div className="flex flex-col items-center flex-1 min-w-[80px] px-2">
             <div className="text-gray-500 text-xs font-semibold uppercase mb-1">
               {data.labels.developer}
@@ -166,10 +175,12 @@ export default function AppDetail({
               <span className="text-gray-500">{data.labels.provider}</span>
               <span>{app.developer}</span>
             </div>
-            <div className="flex justify-between py-2 border-b border-gray-100 dark:border-white/5">
-              <span className="text-gray-500">{data.labels.size}</span>
-              <span>{app.size}</span>
-            </div>
+            {app.size && (
+              <div className="flex justify-between py-2 border-b border-gray-100 dark:border-white/5">
+                <span className="text-gray-500">{data.labels.size}</span>
+                <span>{app.size}</span>
+              </div>
+            )}
             <div className="flex justify-between py-2 border-b border-gray-100 dark:border-white/5">
               <span className="text-gray-500">{data.labels.category}</span>
               <span>{app.category}</span>

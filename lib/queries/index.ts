@@ -38,20 +38,33 @@ function mapAppStoreApp(
 ): AppStoreApp {
   const meta = (row.app_store_meta as Record<string, unknown>) ?? {};
   const locMeta = (meta[lang] as Record<string, string>) ?? {};
+  const metaScreenshots = (meta.screenshots as string[]) ?? [];
+  const screenshots =
+    metaScreenshots.length > 0
+      ? metaScreenshots
+      : row.gallery && row.gallery.length > 0
+        ? row.gallery
+        : row.image
+          ? [row.image]
+          : [];
+
   return {
     id: row.id,
     title: lang === "tr" ? row.title_tr : row.title_en,
     subtitle: locMeta.subtitle ?? "",
     developer: developerName,
-    category: locMeta.category ?? "",
+    category:
+      locMeta.category ||
+      row.tags?.[0] ||
+      (lang === "tr" ? "Mobil Uygulama" : "Mobile App"),
     rating: (meta.rating as number) ?? 0,
     age: (meta.age as string) ?? "4+",
     chart: locMeta.chart ?? "",
     version: (meta.version as string) ?? "1.0.0",
     size: (meta.size as string) ?? "",
     description: lang === "tr" ? row.description_tr : row.description_en,
-    icon: (meta.icon as string) ?? "",
-    screenshots: (meta.screenshots as string[]) ?? [],
+    icon: (meta.icon as string) || row.image || "",
+    screenshots,
     appStoreUrl: row.app_store_link ?? "",
     playStoreUrl: row.android_store_link ?? "",
   };
@@ -135,9 +148,7 @@ export async function fetchAllPortfolioData() {
   const skillsTr = mapSkills("tr");
   const skillsEn = mapSkills("en");
 
-  const mobileProjects = projectsRows.filter(
-    (r) => r.platform === "mobile" && r.app_store_meta,
-  );
+  const mobileProjects = projectsRows.filter((r) => r.platform === "mobile");
   const appsTr = mobileProjects.map((r) => mapAppStoreApp(r, "tr", devTr));
   const appsEn = mobileProjects.map((r) => mapAppStoreApp(r, "en", devEn));
 
@@ -216,7 +227,6 @@ export async function fetchAppStoreApps(
     .from("projects")
     .select("*")
     .eq("platform", "mobile")
-    .not("app_store_meta", "is", null)
     .order("id", { ascending: false });
 
   if (error || !data) return [];

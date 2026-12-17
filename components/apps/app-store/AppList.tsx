@@ -1,6 +1,6 @@
 import React from "react";
 import Image from "next/image";
-import { handleStoreRedirect } from "./utils";
+import { handleStoreRedirect, hasStoreLink } from "./utils";
 
 import { AppStoreApp, AppStoreDataShape } from "@/lib/types";
 
@@ -10,6 +10,7 @@ interface AppListProps {
   activeCategory: string;
   setSelectedAppId: (id: number) => void;
   isDarkMode: boolean;
+  onStoreUnavailable: (app: AppStoreApp) => void;
 }
 
 export default function AppList({
@@ -18,6 +19,7 @@ export default function AppList({
   activeCategory,
   setSelectedAppId,
   isDarkMode,
+  onStoreUnavailable,
 }: AppListProps) {
   return (
     <div className="p-6 md:p-10 pt-0">
@@ -67,21 +69,23 @@ export default function AppList({
               </span>
             </div>
 
-            {/* Button */}
-            <div className="ml-4 flex-shrink-0">
-              <button
-                onClick={(e) => {
-                  e.stopPropagation();
-                  handleStoreRedirect(app);
-                }}
-                className="px-6 py-1.5 rounded-full font-bold text-[13px] transition-all bg-[#007AFF] hover:bg-[#0071eb] text-white shadow-sm uppercase"
-              >
-                {data.labels.get}
-              </button>
-              <div className="text-[9px] text-gray-400 text-center mt-1 whitespace-pre-wrap">
-                {data.labels.inAppPurchases}
+            {/* Button — only shown when a store link exists */}
+            {hasStoreLink(app) && (
+              <div className="ml-4 flex-shrink-0">
+                <button
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleStoreRedirect(app, () => onStoreUnavailable(app));
+                  }}
+                  className="px-6 py-1.5 rounded-full font-bold text-[13px] transition-all bg-[#007AFF] hover:bg-[#0071eb] text-white shadow-sm uppercase"
+                >
+                  {data.labels.get}
+                </button>
+                <div className="text-[9px] text-gray-400 text-center mt-1 whitespace-pre-wrap">
+                  {data.labels.inAppPurchases}
+                </div>
               </div>
-            </div>
+            )}
           </div>
         ))}
         {apps.length > 0 && (

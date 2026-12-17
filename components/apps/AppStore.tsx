@@ -2,11 +2,12 @@ import React, { useState } from "react";
 import Image from "next/image";
 import { usePortfolioData } from "@/lib/context/DataContext";
 import { X } from "lucide-react";
-import { AppStoreProps, AppStoreDataShape } from "@/lib/types";
+import { AppStoreApp, AppStoreProps, AppStoreDataShape } from "@/lib/types";
 import Sidebar from "./app-store/Sidebar";
 import AppList from "./app-store/AppList";
 import FeaturedSection from "./app-store/FeaturedSection";
 import AppDetail from "./app-store/AppDetail";
+import MacAlert from "./app-store/MacAlert";
 
 export default function AppStore({ lang, isDarkMode }: AppStoreProps) {
   const DATA = usePortfolioData();
@@ -14,6 +15,7 @@ export default function AppStore({ lang, isDarkMode }: AppStoreProps) {
   const [activeCategory, setActiveCategory] = useState("discover");
   const [selectedAppId, setSelectedAppId] = useState<number | null>(null);
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
+  const [alertApp, setAlertApp] = useState<AppStoreApp | null>(null);
 
   // Derive the selected app object from the current language data
   const selectedApp =
@@ -75,6 +77,7 @@ export default function AppStore({ lang, isDarkMode }: AppStoreProps) {
             data={data}
             isDarkMode={isDarkMode}
             onScreenshotClick={setExpandedImage}
+            onStoreUnavailable={setAlertApp}
           />
         ) : (
           <>
@@ -90,10 +93,26 @@ export default function AppStore({ lang, isDarkMode }: AppStoreProps) {
               activeCategory={activeCategory}
               setSelectedAppId={setSelectedAppId}
               isDarkMode={isDarkMode}
+              onStoreUnavailable={setAlertApp}
             />
           </>
         )}
       </div>
+
+      {/* macOS NSAlert Dialog */}
+      <MacAlert
+        isOpen={Boolean(alertApp)}
+        title={alertApp?.title ?? "App Store"}
+        message={
+          lang === "tr"
+            ? "Bu uygulama için mağaza bağlantısı şu anda mevcut değil."
+            : "Store link is currently unavailable for this app."
+        }
+        icon={alertApp?.icon}
+        okLabel={lang === "tr" ? "Tamam" : "OK"}
+        isDarkMode={isDarkMode}
+        onClose={() => setAlertApp(null)}
+      />
 
       {/* Expanded Image Overlay */}
       {expandedImage && (
