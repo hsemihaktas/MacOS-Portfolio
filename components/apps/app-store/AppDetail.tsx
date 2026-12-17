@@ -77,7 +77,7 @@ export default function AppDetail({
 
         {/* Stats Bar */}
         <div className="flex justify-between items-center border-t border-b border-gray-200 dark:border-white/10 py-4 mb-8 overflow-x-auto">
-          {app.rating > 0 && (
+          {(app.rating ?? 0) > 0 && (
             <div className="flex flex-col items-center flex-1 min-w-[80px] border-r border-gray-200 dark:border-white/10 px-2">
               <div className="flex items-center space-x-1 text-gray-500 text-xs font-semibold uppercase mb-1">
                 <span>
