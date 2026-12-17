@@ -44,7 +44,7 @@ export default function Sidebar({
 
   return (
     <div
-      className={`w-full md:w-[220px] flex-shrink-0 flex flex-col border-b md:border-b-0 md:border-r`}
+      className={`w-full md:w-[220px] md:h-full flex-shrink-0 flex flex-col border-b md:border-b-0 md:border-r`}
       style={{
         background: isDarkMode ? "#252527" : "#F0F0F2",
         borderColor: isDarkMode ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.07)",

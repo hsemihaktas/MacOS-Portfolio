@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { usePortfolioData } from "@/lib/context/DataContext";
 import { X } from "lucide-react";
@@ -16,6 +16,13 @@ export default function AppStore({ lang, isDarkMode }: AppStoreProps) {
   const [selectedAppId, setSelectedAppId] = useState<number | null>(null);
   const [expandedImage, setExpandedImage] = useState<string | null>(null);
   const [alertApp, setAlertApp] = useState<AppStoreApp | null>(null);
+  const mainContentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (mainContentRef.current) {
+      mainContentRef.current.scrollTop = 0;
+    }
+  }, [selectedAppId, activeCategory]);
 
   // Derive the selected app object from the current language data
   const selectedApp =
@@ -58,7 +65,9 @@ export default function AppStore({ lang, isDarkMode }: AppStoreProps) {
       }`}
     >
       {/* Sidebar */}
-      <div className={`${selectedAppId ? "hidden md:block" : "block"}`}>
+      <div
+        className={`${selectedAppId ? "hidden md:flex" : "flex"} md:h-full flex-shrink-0`}
+      >
         <Sidebar
           data={data}
           activeCategory={activeCategory}
@@ -69,7 +78,7 @@ export default function AppStore({ lang, isDarkMode }: AppStoreProps) {
       </div>
 
       {/* Main Content */}
-      <div className="flex-1 overflow-y-auto relative">
+      <div ref={mainContentRef} className="flex-1 overflow-y-auto relative">
         {selectedApp ? (
           <AppDetail
             app={selectedApp}
